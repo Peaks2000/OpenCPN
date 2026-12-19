@@ -66,17 +66,9 @@
 #include "route_printout.h"
 #include "tcmgr.h"
 
-// Make _() return std::string instead of wxString;
-#undef _
-#if wxCHECK_VERSION(3, 2, 0)
-#define _(s) wxGetTranslation(wxASCII_STR(s)).ToStdString()
-#else
-#define _(s) wxGetTranslation((s)).ToStdString()
-#endif
-
 using namespace std;
 
-static const std::unordered_map<RoutePrintOptions, std::string> kLabelByOption =
+static const std::unordered_map<RoutePrintOptions, wxString> kLabelByOption =
     {{RoutePrintOptions::kWaypointName, _("Waypoint")},
      {RoutePrintOptions::kWaypointPosition, _("Position")},
      {RoutePrintOptions::kWaypointCourse, _("Course")},
@@ -254,7 +246,7 @@ RoutePrintout::RoutePrintout(Route* route, const RoutePrintDlg& dlg,
         } else {
           point_speed << toUsrSpeed(point->GetPlannedSpeed());
         }
-        point_speed << getUsrSpeedUnit().ToStdString();
+        point_speed << getUsrSpeedUnit().ToStdWstring();
         m_table << point_speed.str();
       } else {
         m_table << "---";
@@ -351,10 +343,10 @@ void RoutePrintout::DrawPage(wxDC* dc, int page) {
 
   distance << std::fixed << std::setprecision(1)
            << toUsrDistance(m_route->m_route_length)
-           << getUsrDistanceUnit().ToStdString();
+           << getUsrDistanceUnit().ToStdWstring();
 
   if (m_route->m_RouteNameString.Trim().Len() > 0) {
-    title << m_route->m_RouteNameString.ToStdString();
+    title << m_route->m_RouteNameString.ToStdWstring();
     title << " (" << distance.str() << ")";
   } else {
     title << _("Total distance ") << distance.str();
